@@ -1,9 +1,9 @@
 // The Express app (routes only) — shared by local dev (index.js) and the
 // Vercel serverless function. No app.listen() and no static file serving here,
 // so it works in both a long-running process and a serverless handler.
+import './load-env.js';
 import express from 'express';
 import cors from 'cors';
-import 'dotenv/config';
 
 import authRoutes from './routes/auth.js';
 import accountRoutes from './routes/accounts.js';

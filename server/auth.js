@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
-import 'dotenv/config';
+import './load-env.js';
 import { q, q1 } from './db.js';
 
 const SECRET  = process.env.JWT_SECRET || 'dev-secret';

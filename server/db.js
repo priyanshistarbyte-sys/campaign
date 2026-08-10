@@ -1,5 +1,5 @@
 import mysql from 'mysql2/promise';
-import 'dotenv/config';
+import './load-env.js';
 
 // Build a connection pool to the MySQL database. Managed/cloud MySQL usually
 // requires TLS — enable it with DB_SSL=true (set DB_SSL_REJECT=false only if the

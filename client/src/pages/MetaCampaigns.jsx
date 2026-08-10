@@ -4,20 +4,26 @@ import { useAuth } from '../auth.jsx';
 
 /* ── Option lists (mirror the Laravel bulk builder) ────────────────────── */
 const opt = (v, l) => ({ v, l });
-const SPECIAL_CATS = [opt('NONE', 'None'), opt('CREDIT', 'Credit'), opt('EMPLOYMENT', 'Employment'), opt('HOUSING', 'Housing'), opt('ISSUES', 'Social issues')];
+const SPECIAL_CATS = [opt('NONE', 'None'), opt('CREDIT', 'Credit'), opt('EMPLOYMENT', 'Employment'), opt('HOUSING', 'Housing'), opt('ISSUES_ELECTIONS_POLITICS', 'Social/Politics'), opt('FINANCIAL_PRODUCTS_SERVICES', 'Financial'), opt('ONLINE_GAMBLING_AND_GAMING', 'Gambling')];
+const BUDGET_MODES = [opt('CBO', 'CBO'), opt('ABO', 'ABO')];
 const BUDGET_TYPES = [opt('DAILY', 'Daily'), opt('LIFETIME', 'Lifetime')];
-const CONV_LOCATIONS = [opt('WEBSITE', 'Website'), opt('APP', 'App'), opt('MESSENGER', 'Messenger'), opt('WHATSAPP', 'WhatsApp'), opt('CALLS', 'Calls')];
-const PERF_GOALS = [opt('LINK_CLICKS', 'Link clicks'), opt('LANDING', 'Landing page views'), opt('IMPRESSIONS', 'Impressions'), opt('REACH', 'Reach'), opt('CONVERSIONS', 'Conversions')];
+const CONV_LOCATIONS = [opt('WEBSITE', 'Website'), opt('APP', 'App'), opt('MESSENGER', 'Messenger'), opt('WHATSAPP', 'WhatsApp'), opt('INSTAGRAM', 'Instagram'), opt('CALLS', 'Calls')];
+const PERF_GOALS = [opt('LINK_CLICKS', 'Link clicks'), opt('LANDING_PAGE_VIEWS', 'Landing page views'), opt('IMPRESSIONS', 'Impressions'), opt('REACH', 'Reach'), opt('DAILY_UNIQUE_REACH', 'Daily unique reach'), opt('OFFSITE_CONVERSIONS', 'Conversions'), opt('THRUPLAY', 'ThruPlay')];
 const BILLING = [opt('IMPRESSIONS', 'Impressions'), opt('LINK_CLICKS', 'Link clicks')];
-const EVENT_TYPES = [opt('PURCHASE', 'Purchase'), opt('LEAD', 'Lead'), opt('ADD_TO_CART', 'Add to cart'), opt('COMPLETE_REGISTRATION', 'Complete registration'), opt('VIEW_CONTENT', 'View content')];
-const ATTRIBUTION = [opt('7d_click_1d_view', '7d click, 1d view'), opt('7d_click', '7d click'), opt('1d_click', '1d click'), opt('1d_view', '1d view')];
+const EVENT_TYPES = [opt('PURCHASE', 'Purchase'), opt('LEAD', 'Lead'), opt('COMPLETE_REGISTRATION', 'Registration'), opt('ADD_TO_CART', 'Add to cart'), opt('INITIATE_CHECKOUT', 'Checkout'), opt('VIEW_CONTENT', 'View content'), opt('CONTACT', 'Contact')];
+const ATTRIBUTION = [opt('7d_click_1d_view', '7d click, 1d view'), opt('1d_click', '1-day click'), opt('7d_click', '7-day click'), opt('1d_view', '1-day view')];
 const GENDERS = [opt('all', 'All'), opt('male', 'Male'), opt('female', 'Female')];
 const DEVICES = [opt('all', 'All'), opt('mobile', 'Mobile'), opt('desktop', 'Desktop')];
-const OSES = [opt('all', 'All'), opt('ios', 'iOS'), opt('android', 'Android')];
+const OSES = [opt('all', 'All'), opt('iOS', 'iOS'), opt('Android', 'Android')];
 const PLACEMENTS = [opt('automatic', 'Automatic'), opt('manual', 'Manual')];
-const PLATFORMS = [opt('all', 'All platforms'), opt('facebook', 'Facebook'), opt('instagram', 'Instagram'), opt('audience_network', 'Audience Network'), opt('messenger', 'Messenger')];
+const PLATFORMS = [opt('all', 'All platforms'), opt('fb_ig', 'Facebook + Instagram'), opt('facebook', 'Facebook only'), opt('instagram', 'Instagram only'), opt('fb_ig_msg', 'FB + IG + Messenger'), opt('fb_ig_threads', 'FB + IG + Threads')];
+const FB_POSITIONS = [opt('feed', 'Feed'), opt('story', 'Stories'), opt('facebook_reels', 'Reels'), opt('marketplace', 'Marketplace'), opt('search', 'Search Results'), opt('instream_video', 'In-Stream Video'), opt('right_hand_column', 'Right Column')];
+const IG_POSITIONS = [opt('stream', 'Feed'), opt('story', 'Stories'), opt('reels', 'Reels'), opt('explore', 'Explore'), opt('profile_feed', 'Profile Feed'), opt('ig_search', 'Search')];
+const AN_POSITIONS = [opt('classic', 'Native, Banner, Interstitial'), opt('rewarded_video', 'Rewarded Video')];
+const MSG_POSITIONS = [opt('messenger_home', 'Messenger Inbox'), opt('story', 'Messenger Stories')];
+const THREADS_POSITIONS = [opt('threads_feed', 'Feed')];
 const LANGUAGES = [opt('en', 'English (EN)'), opt('hi', 'Hindi (HI)'), opt('es', 'Spanish (ES)'), opt('fr', 'French (FR)'), opt('ar', 'Arabic (AR)'), opt('pt', 'Portuguese (PT)')];
-const POST_TYPES = [opt('NEW', 'New Post'), opt('EXISTING', 'Existing Post'), opt('PAGE', 'Use Page Post')];
+const POST_TYPES = [opt('NEW', 'New Post'), opt('EXISTING', 'Existing Post')];
 
 /* ── Column model — g: c=campaign, s=ad set, r=creative (ad) ────────────── */
 const LEAD = [
@@ -32,6 +38,7 @@ const GROUPS = [
     { k: 'camp_name', h: 'Camp. name', g: 'c', type: 'text', ph: 'Campaign name', w: 150 },
     { k: 'objective', h: 'Objective', g: 'c', type: 'select', source: 'objectives', w: 130 },
     { k: 'special_category', h: 'Special cat.', g: 'c', type: 'select', options: SPECIAL_CATS, w: 130 },
+    { k: 'budget_mode', h: 'Budget mode', g: 'c', type: 'select', options: BUDGET_MODES, w: 100 },
     { k: 'budget', h: 'Budget', g: 'c', type: 'money', w: 95 },
     { k: 'budget_type', h: 'Budget type', g: 'c', type: 'select', options: BUDGET_TYPES, w: 120 },
     { k: 'camp_bid_strategy', h: 'Bid strategy', g: 'c', type: 'select', source: 'bidStrategies', w: 150 },
@@ -47,6 +54,7 @@ const GROUPS = [
     { k: 'bid_roas', h: 'Bid/ROAS', g: 's', type: 'money', w: 95 },
     { k: 'conv_location', h: 'Conv. location', g: 's', type: 'select', options: CONV_LOCATIONS, w: 130 },
     { k: 'performance_goal', h: 'Performance goal', g: 's', type: 'select', options: PERF_GOALS, w: 150 },
+    { k: 'cost_per_result', h: 'Cost/result', g: 's', type: 'money', w: 90 },
     { k: 'billing', h: 'Billing', g: 's', type: 'select', options: BILLING, w: 120 },
     { k: 'event_type', h: 'Event type', g: 's', type: 'select', options: EVENT_TYPES, empty: 'Select…', w: 130 },
     { k: 'attribution', h: 'Attribution', g: 's', type: 'select', options: ATTRIBUTION, w: 140 },
@@ -65,6 +73,11 @@ const GROUPS = [
     { k: 'os', h: 'OS', g: 's', type: 'select', options: OSES, w: 100 },
     { k: 'placement', h: 'Placement', g: 's', type: 'select', options: PLACEMENTS, w: 115 },
     { k: 'platforms', h: 'Platforms', g: 's', type: 'select', options: PLATFORMS, w: 125 },
+    { k: 'fb_positions', h: 'FB positions', g: 's', type: 'multi', options: FB_POSITIONS, ph: 'All', w: 140 },
+    { k: 'ig_positions', h: 'IG positions', g: 's', type: 'multi', options: IG_POSITIONS, ph: 'All', w: 140 },
+    { k: 'an_positions', h: 'AN positions', g: 's', type: 'multi', options: AN_POSITIONS, ph: 'All', w: 150 },
+    { k: 'msg_positions', h: 'Msg positions', g: 's', type: 'multi', options: MSG_POSITIONS, ph: 'All', w: 150 },
+    { k: 'threads_positions', h: 'Threads positions', g: 's', type: 'multi', options: THREADS_POSITIONS, ph: 'All', w: 140 },
     { k: 'include_audience', h: 'Incl. audience', g: 's', type: 'text', ph: '+ audience', w: 120 },
     { k: 'exclude_audience', h: 'Excl. audience', g: 's', type: 'text', ph: '+ audience', w: 120 },
   ] },
@@ -113,23 +126,28 @@ const SHOW = { campaign: { c: 1, s: 1, r: 1 }, adset: { s: 1, r: 1 }, ad: { r: 1
 const newAd = () => ({
   ad_name: 'Ad 1', post: 'NEW', catalog: false, creatives: false, stories_reels: false, cta: 'LEARN_MORE',
   video: '', image: '', dest_url: '', url_params: '', message: '', title: '', description: '',
+  _src_ad_id: '', _src_creative_id: '',
 });
 const newAdset = () => ({
   adset_name: 'AdSet 1', adset_budget: '', spend_pct: '', bid_strategy: 'LOWEST_COST_WITHOUT_CAP', bid_roas: '',
-  conv_location: 'WEBSITE', performance_goal: 'LINK_CLICKS', billing: 'IMPRESSIONS', event_type: '', attribution: '7d_click_1d_view',
+  conv_location: 'WEBSITE', performance_goal: 'LANDING_PAGE_VIEWS', cost_per_result: '', billing: 'IMPRESSIONS', event_type: '', attribution: '7d_click_1d_view',
   start_date: '', start_time: '12:00', end_date: '', end_time: '',
   country: '', regions_cities: '', age_min: '18', age_max: '65', gender: 'all', device: 'all', os: 'all',
-  placement: 'automatic', platforms: 'all', include_audience: '', exclude_audience: '',
+  placement: 'automatic', platforms: 'all',
+  fb_positions: '', ig_positions: '', an_positions: '', msg_positions: '', threads_positions: '',
+  include_audience: '', exclude_audience: '',
   adv_audience: false, adv_age: false, adv_gender: false, multi_advertiser: true, adv_creative: false, dynamic_creative: false,
+  _src_adset_id: '',
   ads: [newAd()],
 });
 const newCampaign = () => ({
   _status: 'draft', selected: false,
   user: '', account: '', page: '', pixel: '',
-  camp_name: '', objective: 'OUTCOME_TRAFFIC', special_category: 'NONE', budget: '', budget_type: 'DAILY',
+  camp_name: '', objective: 'OUTCOME_TRAFFIC', special_category: 'NONE', budget_mode: 'ABO', budget: '', budget_type: 'DAILY',
   camp_bid_strategy: 'LOWEST_COST_WITHOUT_CAP', camp_bid_roas: '', accelerated: false, adv_campaign: false,
   ml: false, default_language: '', secondary_languages: '', ml_video: '', ml_image: '',
   ml_link: '', ml_message: '', ml_title: '', ml_desc: '',
+  _src_campaign_id: '', live_status: '',
   adsets: [newAdset()],
 });
 
@@ -181,6 +199,17 @@ export default function MetaCampaigns() {
     ? { ...c, adsets: c.adsets.filter((_, j) => j !== si) } : c)));
   const removeAd = (ci, si, ai) => setCampaigns((cs) => cs.map((c, i) => (i === ci
     ? { ...c, adsets: c.adsets.map((a, j) => (j === si ? { ...a, ads: a.ads.filter((_, m) => m !== ai) } : a)) } : c)));
+
+  // Activate / pause a published campaign on Meta. Only meaningful once a
+  // campaign has been published (has _src_campaign_id) — wired to the Meta API
+  // in the publishing phase.
+  const toggleLive = (ci) => {
+    const c = campaigns[ci];
+    if (!c._src_campaign_id) { setFlash({ type: 'success', msg: 'Publish this campaign to Meta first, then you can activate/pause it here.' }); return; }
+    const next = c.live_status === 'ACTIVE' ? 'PAUSED' : 'ACTIVE';
+    setCampField(ci, 'live_status', next);
+    setFlash({ type: 'success', msg: `Live status set to ${next} (syncs to Meta in the publishing phase).` });
+  };
 
   const removeCampaign = async (ci) => {
     const c = campaigns[ci];
@@ -303,6 +332,7 @@ export default function MetaCampaigns() {
               <th className="stick stick0" rowSpan={2}><input type="checkbox" checked={allSelected} onChange={toggleAll} /></th>
               <th className="stick stick1" rowSpan={2}>#</th>
               <th className="stick stick2" rowSpan={2}>Status</th>
+              <th className="stick stick3" rowSpan={2} title="Activate / pause live Meta campaign">Live</th>
               {LEAD.map((c) => <th key={c.k} className="mc-colh" rowSpan={2} style={{ minWidth: c.w }}>{c.h}</th>)}
               {GROUPS.map((g) => collapsed[g.key] ? (
                 <th key={g.key} className="mc-group collapsed" style={{ color: g.color }} onClick={() => toggleGroup(g.key)} title="Expand">▸ {g.label}</th>
@@ -356,6 +386,14 @@ export default function MetaCampaigns() {
                       {vr.type === 'campaign'
                         ? <span className={`pill ${filled ? 'ok' : 'off'}`}>{filled ? 'Ready' : 'Empty'}</span>
                         : <span className="mc-subrow">↳ {vr.type === 'adset' ? 'Set' : 'Ad'}</span>}
+                    </td>
+                    <td className="stick stick3 mc-live">
+                      {vr.type === 'campaign' && (camp._src_campaign_id
+                        ? <button type="button" className={`mc-livebtn ${camp.live_status === 'ACTIVE' ? 'on' : 'off'}`}
+                                  onClick={() => toggleLive(vr.ci)} title="Activate / pause on Meta">
+                            {camp.live_status === 'ACTIVE' ? '● Active' : '⏸ Paused'}
+                          </button>
+                        : <span className="mc-dash" title="Publish to Meta first">—</span>)}
                     </td>
 
                     {LEAD.map((c) => (leadShown(vr.type)
@@ -433,6 +471,8 @@ function Cell({ col, row, value, onChange, options }) {
       );
     case 'tags':
       return <TagCell value={value} onChange={onChange} ph={col.ph} />;
+    case 'multi':
+      return <MultiSelectCell value={value} onChange={onChange} options={col.options} ph={col.ph} />;
     case 'asset':
       return <AssetCell value={value} onChange={onChange} accept={col.accept} />;
     case 'aicount': {
@@ -466,6 +506,44 @@ function TagCell({ value, onChange, ph }) {
     <div className="mc-tags">
       {tags.map((t) => <span key={t} className="mc-chip">{t}<button type="button" onClick={() => commit(tags.filter((x) => x !== t))}>×</button></span>)}
       <input value={draft} placeholder={tags.length ? '' : ph} onChange={onChangeInput} onKeyDown={onKey} onBlur={add} />
+    </div>
+  );
+}
+
+/* Multi-select from a fixed option list — stores comma-joined values, shows chips */
+function MultiSelectCell({ value, onChange, options, ph }) {
+  const [open, setOpen] = useState(false);
+  const selected = String(value || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const labelFor = (v) => options.find((o) => o.v === v)?.l || v;
+  const toggle = (v) => {
+    const next = selected.includes(v) ? selected.filter((x) => x !== v) : [...selected, v];
+    onChange(next.join(','));
+  };
+  return (
+    <div className="mc-multi">
+      <div className="mc-multi-box" onClick={() => setOpen((o) => !o)}>
+        {selected.length === 0
+          ? <span className="mc-multi-ph">{ph || 'All'}</span>
+          : selected.map((v) => (
+              <span key={v} className="mc-chip">{labelFor(v)}
+                <button type="button" onClick={(e) => { e.stopPropagation(); toggle(v); }}>×</button>
+              </span>
+            ))}
+        <span className="mc-multi-caret">▾</span>
+      </div>
+      {open && (
+        <>
+          <div className="mc-multi-backdrop" onClick={() => setOpen(false)} />
+          <div className="mc-multi-menu">
+            {options.map((o) => (
+              <label key={o.v} className="mc-multi-item">
+                <input type="checkbox" checked={selected.includes(o.v)} onChange={() => toggle(o.v)} />
+                {o.l}
+              </label>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
