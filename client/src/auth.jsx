@@ -30,10 +30,15 @@ export function AuthProvider({ children }) {
     setToken(token); setUser(user);
     return user;
   };
+  const register = async (name, pin, pin_confirm) => {
+    const { token, user } = await api('/auth/register', { method: 'POST', body: { name, pin, pin_confirm } });
+    setToken(token); setUser(user);
+    return user;
+  };
   const logout = () => { clearToken(); setUser(null); };
 
   return (
-    <AuthCtx.Provider value={{ user, ready, login, setup, logout }}>
+    <AuthCtx.Provider value={{ user, ready, login, setup, register, logout }}>
       {children}
     </AuthCtx.Provider>
   );

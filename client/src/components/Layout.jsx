@@ -11,9 +11,11 @@ export default function Layout({ children }) {
           <NavLink to="/accounts" className={({ isActive }) => isActive ? 'nav active' : 'nav'}>
             Accounts
           </NavLink>
-          <NavLink to="/meta-campaigns" className={({ isActive }) => isActive ? 'nav active' : 'nav'}>
-            Meta Campaigns
-          </NavLink>
+          {user?.is_admin && (
+            <NavLink to="/meta-campaigns" className={({ isActive }) => isActive ? 'nav active' : 'nav'}>
+              Meta Campaigns
+            </NavLink>
+          )}
         </div>
         <div className="navuser">
           <span className="user-badge">👤 {user?.name}{user?.is_admin ? ' · ADMIN' : ''}</span>

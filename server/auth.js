@@ -62,3 +62,20 @@ export async function setupFirstUser(name, pin) {
   const id = res.insertId;
   return await q1('SELECT * FROM users WHERE id = ?', [id]);
 }
+
+// Self-service registration — creates a regular (non-admin) user.
+export async function registerUser(name, pin) {
+  const hash = bcrypt.hashSync(pin, 10);
+  const now = new Date();
+  const [res] = await q(
+    'INSERT INTO users (name, pin_hash, is_admin, active, data_scope, created_at, updated_at) VALUES (?,?,0,1,\'own\',?,?)',
+    [name.trim(), hash, now, now]
+  ).then((r) => [r]);
+  return await q1('SELECT * FROM users WHERE id = ?', [res.insertId]);
+}
+
+// True if a user with this name already exists (case-insensitive via table collation).
+export async function nameTaken(name) {
+  const row = await q1('SELECT id FROM users WHERE name = ?', [name.trim()]);
+  return !!row;
+}
