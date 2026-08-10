@@ -9,6 +9,7 @@ client/dist/
 # env & secrets (set these in the Vercel dashboard, never commit them)
 .env
 server/.env
+server/.env.remote
 client/.env
 *.local
 

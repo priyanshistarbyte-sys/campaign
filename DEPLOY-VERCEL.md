@@ -11,7 +11,8 @@ Pick any managed MySQL provider and create a database, e.g.:
 
 - **Railway** → New Project → *Add MySQL* (gives host/port/user/password/db)
 - **Aiven for MySQL** (free trial)
-- **TiDB Cloud Serverless** (MySQL-compatible, free tier)
+- **Clever Cloud** MySQL add-on
+- Your own hosting's MySQL (cPanel, VPS, etc.) — as long as it's reachable from the internet
 - Any host that gives you: `HOST`, `PORT`, `USER`, `PASSWORD`, `DATABASE`
 
 > Most managed MySQL requires **TLS/SSL** — note that; we enable it with `DB_SSL=true`.
