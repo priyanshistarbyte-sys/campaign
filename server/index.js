@@ -1,34 +1,26 @@
+// Local / single-server runner. Serves the built React app AND the API on one
+// port. On Vercel this file is NOT used — the serverless function uses app.js
+// directly and Vercel serves the static frontend. See vercel.json.
 import express from 'express';
-import cors from 'cors';
-import 'dotenv/config';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+import app from './app.js';
 
-import authRoutes from './routes/auth.js';
-import accountRoutes from './routes/accounts.js';
-import campaignRoutes from './routes/campaigns.js';
-import { pool } from './db.js';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const app = express();
-app.use(cors());
-app.use(express.json({ limit: '5mb' }));
-
-app.get('/api/health', async (_req, res) => {
-  try {
-    await pool.query('SELECT 1');
-    res.json({ ok: true, db: 'up' });
-  } catch (e) {
-    res.status(500).json({ ok: false, db: 'down', error: e.message });
-  }
-});
-
-app.use('/api/auth', authRoutes);
-app.use('/api/accounts', accountRoutes);
-app.use('/api/campaigns', campaignRoutes);
-
-// Fallback error handler so route throws return JSON, not HTML.
-app.use((err, _req, res, _next) => {
-  console.error(err);
-  res.status(500).json({ error: err.message || 'Server error.' });
-});
+// ── Serve the built React app (single-service production) ──
+const clientDist = path.join(__dirname, '../client/dist');
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/')) return next();
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+} else {
+  console.warn('client/dist not found — run "npm run build" in client/ to serve the frontend from this server.');
+}
 
 const PORT = Number(process.env.PORT || 4000);
-app.listen(PORT, () => console.log(`Campaign API listening on http://localhost:${PORT}`));
+const HOST = process.env.HOST || '0.0.0.0';
+app.listen(PORT, HOST, () => console.log(`Campaign server listening on http://${HOST}:${PORT}`));

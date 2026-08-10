@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# build output
+client/dist/
+
+# env & secrets (set these in the Vercel dashboard, never commit them)
+.env
+server/.env
+client/.env
+*.local
+
+# vercel
+.vercel/
+
+# logs / os
+*.log
+.DS_Store
+Thumbs.db

@@ -6,7 +6,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "node --watch index.js"
+    "dev": "node --watch index.js",
+    "build:client": "npm --prefix ../client install && npm --prefix ../client run build",
+    "prod": "npm run build:client && node index.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
